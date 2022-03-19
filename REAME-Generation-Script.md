@@ -51,11 +51,11 @@ EOF
 echo -e "${BBLU}Adding section 'Literature'...${RST}"
 echo -e "\n\n\n## :books: Literature\n" >> README.md
 echo -e "\n### Documentation\n" >> README.md
-zotero-cli export title date url itemType -f "collections:Bibliography" -f "~itemType:conference paper|journal article|thesis" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md
+zotero-cli export title date url itemType -f "collections:Bibliography" -f "~itemType:conference paper|journal article|presentation|thesis" -s "title" -l "{emoji} {link_lower} ({date})" -o md
 write-section
 
 echo -e "\n### Scientific Research\n" >> README.md
-zotero-cli export title date url itemType -f "collections:Bibliography" -f "itemType:conference paper|journal article|thesis" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md
+zotero-cli export title date url itemType rank^3 -f "collections:Bibliography" -f "itemType:conference paper|journal article|presentation|thesis" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md
 write-section
 
 # Datasets section
