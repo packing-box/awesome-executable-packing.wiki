@@ -28,6 +28,7 @@ cat << EOF > README.md
 *Packing* is the action of modifying an executable in a way that does not modify its purpose. It is generally one or a combination of the following operations:
 - bundling: makes a single executable with multiple files
 - compression: compresses the executable to reduce its original size
+- encoding: obfuscates the executable by encoding it
 - encryption: obfuscates the executable by encrypting it
 - mutation: alters the executable's code so that it uses a modifided instruction set and architecture (e.g. using oligomorphism)
 - protection: makes the reversing of the executable harder (i.e. using anti-debugging, anti-tampering or other tricks)
@@ -51,11 +52,11 @@ EOF
 echo -e "${BBLU}Adding section 'Literature'...${RST}"
 echo -e "\n\n\n## :books: Literature\n" >> README.md
 echo -e "\n### Documentation\n" >> README.md
-zotero-cli export title date url itemType -f "collections:Bibliography" -f "~itemType:conference paper|journal article|presentation|thesis" -s "title" -l "{emoji} {link_lower} ({date})" -o md
+zotero-cli export title date url itemType -f "collections:Documentation" -s "title" -l "{emoji} {link_lower}" -o md
 write-section
 
 echo -e "\n### Scientific Research\n" >> README.md
-zotero-cli export title date url itemType rank^3 -f "collections:Bibliography" -f "itemType:conference paper|journal article|presentation|thesis" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md
+zotero-cli export title date url itemType rank^4 -f "collections:Bibliography" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md
 write-section
 
 # Datasets section
