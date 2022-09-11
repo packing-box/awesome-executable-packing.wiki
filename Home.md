@@ -1,1 +1,1 @@
-Welcome to the awesome-executable-packing wiki!
+The only Wiki page provides the generation script ([`make.sh`](https://github.com/packing-box/awesome-executable-packing/wiki/REAME-Generation-Script)) for making the README from Zotero (requires access to the Group Library named *Master Thesis - Packing* managed by [dhondta](https://github.com/dhondta)).
