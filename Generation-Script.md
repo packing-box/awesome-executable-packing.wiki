@@ -54,30 +54,30 @@ EOF
 echo -e "${BBLU}Adding section 'Literature'...${RST}"
 echo -e "\n\n\n## :books: Literature\n" >> README.md
 echo -e "\n### Documentation\n" >> README.md
-zotero-cli $OPT export title date url itemType -f "collections:Documentation" -s "title" -l "{emoji} {link_lower}" -o md -u
+zotero-cli $OPT export title date url itemType -f "collections:Documentation" -f "~collections:Archive_" -s "title" -l "{emoji} {link_lower}" -o md -u
 write-section
 
 echo -e "\n### Scientific Research\n" >> README.md
-zotero-cli $OPT export title date url itemType rank^4 -f "collections:Bibliography" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md -u
+zotero-cli $OPT export title date url itemType rank^4 -f "collections:Bibliography" -f "~collections:Archive_" -s "title" -l "{emoji} {link_lower} ({date}) {stars}" -o md -u
 write-section
 
 # Datasets section
 echo -e "${BBLU}Adding section 'Datasets'...${RST}"
 echo -e "\n\n\n## :bookmark_tabs: Datasets\n" >> README.md
-zotero-cli $OPT export title url abstractShortNote -f "collections:Datasets" -s "title" -l "{link_with_abstract}" -o md -u
+zotero-cli $OPT export title url abstractShortNote -f "collections:Datasets" -f "~collections:Archive_" -s "title" -l "{link_with_abstract}" -o md -u
 write-section
 
 # Packers section
 echo -e "${BBLU}Adding section 'Packers'...${RST}"
 echo -e "\n\n\n## :package: Packers" >> README.md
 echo -e "\n### After 2010\n" >> README.md
-zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -s "title" -f "year:>2010" -l "{link_with_abstract}" -o md -u
+zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -f "~collections:Archive_" -s "title" -f "year:>2010" -l "{link_with_abstract}" -o md -u
 write-section
 echo -e "\n### Between 2000 and 2010\n" >> README.md
-zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -s "title" -f "year:>2000" -f "year:<=2010" -l "{link_with_abstract}" -o md -u
+zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -f "~collections:Archive_" -s "title" -f "year:>2000" -f "year:<=2010" -l "{link_with_abstract}" -o md -u
 write-section
 echo -e "\n### Before 2000\n" >> README.md
-zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -s "title" -f "~year:-" -f "year:<=2000" -l "{link_with_abstract}" -o md -u
+zotero-cli $OPT export title url abstractShortNote -f "collections:Packers" -f "~collections:Archive_" -s "title" -f "~year:-" -f "year:<=2000" -l "{link_with_abstract}" -o md -u
 write-section
 
 # Tools section
